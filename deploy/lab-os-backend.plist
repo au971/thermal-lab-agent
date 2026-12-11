@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- macOS launchd service: backend (also serves the built web console) -->
+<!-- macOS launchd service: backend (also serves the built web console)
+     Output goes to /opt/lab-os/logs/backend.log (rotated by macos-run.sh). -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
   <string>com.lab-os.backend</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/bin/bash</string>
+    <string>/opt/lab-os/deploy/macos-run.sh</string>
+    <string>backend</string>
     <string>/opt/lab-os/lab_os/.venv/bin/uvicorn</string>
     <string>main:app</string>
     <string>--host</string>
@@ -25,9 +29,9 @@
   <true/>
   <key>KeepAlive</key>
   <true/>
-  <key>StandardOutPath</key>
-  <string>/opt/lab-os/logs/backend.log</string>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
   <key>StandardErrorPath</key>
-  <string>/opt/lab-os/logs/backend.err.log</string>
+  <string>/opt/lab-os/logs/backend.launchd.log</string>
 </dict>
 </plist>

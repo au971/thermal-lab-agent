@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- macOS launchd service: agent. deploy-macos.sh replaces the node path with the one on PATH. -->
+<!-- macOS launchd service: agent. deploy-macos.sh replaces the node path with the one on PATH.
+     Output goes to /opt/lab-os/logs/agent.log (rotated by macos-run.sh). -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
   <string>com.lab-os.agent</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/bin/bash</string>
+    <string>/opt/lab-os/deploy/macos-run.sh</string>
+    <string>agent</string>
     <string>/usr/local/bin/node</string>
     <string>/opt/lab-os/lab_agent/server.js</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/opt/lab-os/lab_agent</string>
-  <key>RunAtLoad</key>
-  <true/>
-  <key>KeepAlive</key>
-  <true/>
   <key>EnvironmentVariables</key>
   <dict>
     <key>LAB_OS_HOST</key>
@@ -23,9 +23,13 @@
     <key>LAB_OS_CORS_ORIGINS</key>
     <string>*</string>
   </dict>
-  <key>StandardOutPath</key>
-  <string>/opt/lab-os/logs/agent.log</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
   <key>StandardErrorPath</key>
-  <string>/opt/lab-os/logs/agent.err.log</string>
+  <string>/opt/lab-os/logs/agent.launchd.log</string>
 </dict>
 </plist>
