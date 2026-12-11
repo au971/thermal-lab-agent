@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lab-os.local/contracts/observation-health.schema.json",
+  "title": "Observation plane health",
+  "type": "object",
+  "required": ["overall", "cam_id", "checked_at", "camera", "vlm", "monitor", "chart", "reasons"],
+  "properties": {
+    "overall": {"type": "string", "enum": ["ok", "degraded", "blocked"]},
+    "cam_id": {"type": "string"},
+    "run_id": {"type": ["string", "null"]},
+    "checked_at": {"type": "string"},
+    "camera": {
+      "type": "object",
+      "required": ["cam_id", "connected", "streaming", "has_frame", "frame_age_sec", "reasons"],
+      "properties": {
+        "cam_id": {"type": "string"},
+        "connected": {"type": "boolean"},
+        "streaming": {"type": "boolean"},
+        "has_frame": {"type": "boolean"},
+        "frame_age_sec": {"type": ["number", "null"]},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "vlm": {
+      "type": "object",
+      "required": ["configured", "provider", "model", "last_read_c", "valid", "last_error", "reasons"],
+      "properties": {
+        "configured": {"type": "boolean"},
+        "provider": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "base_url": {"type": ["string", "null"]},
+        "last_read_c": {"type": ["number", "null"]},
+        "valid": {"type": "boolean"},
+        "last_error": {"type": ["string", "null"]},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "monitor": {
+      "type": "object",
+      "properties": {
+        "running": {"type": "boolean"},
+        "plan_id": {"type": ["string", "null"]},
+        "batch_id": {"type": ["string", "null"]},
+        "sample_interval": {"type": ["number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "available": {"type": "boolean"},
+        "sample_count": {"type": "integer"},
+        "valid_ratio": {"type": ["number", "null"]},
+        "last_elapsed_sec": {"type": ["number", "null"]},
+        "gaps": {"type": "array"},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "reasons": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

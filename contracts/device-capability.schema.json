@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lab-agent.local/contracts/device-capability.schema.json",
+  "title": "Laboratory device capability descriptor",
+  "description": "Normalized capability contract for a device adapter. The campaign/optimizer/scheduler bind to capabilities, never to a device model.",
+  "type": "object",
+  "required": ["device_id", "kind", "capabilities"],
+  "properties": {
+    "device_id": { "type": "string" },
+    "kind": {
+      "enum": ["power_supply", "heater", "laser", "sensor", "camera", "shutter", "motion", "other"]
+    },
+    "adapter": { "type": "string" },
+    "adapter_version": { "type": "string" },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "unit": { "type": ["string", "null"] },
+          "read_only": { "type": "boolean", "default": false },
+          "min": { "type": ["number", "null"] },
+          "max": { "type": ["number", "null"] },
+          "resolution": { "type": ["number", "null"] },
+          "modes": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "state": {
+      "type": "object",
+      "description": "Latest normalized state; shape is device-kind specific.",
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Hard limits/interlocks the scheduler and executor must respect.",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

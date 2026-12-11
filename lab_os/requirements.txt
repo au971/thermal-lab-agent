@@ -1,0 +1,37 @@
+# Lab OS backend dependencies (Python 3.11, pinned)
+# Install:  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Versions below are the ones verified on Windows 11.
+
+# Web/API layer
+fastapi==0.163.2
+uvicorn[standard]==0.54.0
+sse-starlette==3.7.0
+pydantic==2.14.3
+
+# Persistence
+sqlalchemy==2.1.9
+
+# Hardware: DC power supplies and lasers
+pyvisa==1.16.2          # Siglent SPD3303C over USB VISA
+pyserial==3.5           # Multicomp Pro MP711057 (CH340), CP2102 lasers
+# Windows uses the NI-VISA runtime (install separately, see AGENTS.md).
+# macOS/Linux use the pure-Python backend:
+pyvisa-py
+pyusb
+
+# Cameras / VLM pipeline
+opencv-python==5.1.0.95
+numpy==2.4.6
+
+# HTTP / data analysis
+requests==2.34.2
+pandas==3.1.1           # experiment CSV analysis
+matplotlib==3.11.2      # plot_experiment.py (agent data-analysis skill)
+
+# Optional: only needed to run the test suite
+# pytest
+# httpx2        # starlette TestClient dependency in this environment
+
+# OPC UA and SiLA 2 instruments: requirements-optional.txt (only when an
+# instrument speaks one of those protocols).

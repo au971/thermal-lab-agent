@@ -1,0 +1,2 @@
+# dev/test deps (not production, not in requirements.txt)
+pytest

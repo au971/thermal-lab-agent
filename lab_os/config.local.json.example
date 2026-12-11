@@ -1,0 +1,24 @@
+{
+  "visa_resource_name": "USB0::0xF4EC::0x1430::<SERIAL>::INSTR",
+  "camera_sources": {
+    "cam1": 0, "cam2": 1, "cam3": 2, "cam4": 3, "cam5": 4, "cam6": 5
+  },
+  "vlm_provider": "1",
+  "vlm_model_id": "your-vlm-model",
+  "vlm_base_url": "http://your-vllm-host:8000/v1",
+  "vlm_api_key": "your-token",
+  "vlm_api": "openai",
+  "backend_host": "0.0.0.0",
+  "backend_port": 8000,
+  "agent_port": 3000,
+  "workspace_retention_days": 30,
+  "email": {
+    "provider": "resend",
+    "defaultTo": "",
+    "recipients": [],
+    "selectedRecipients": [],
+    "resend": {"apiKey": "YOUR_RESEND_API_KEY", "from": "onboarding@resend.dev"},
+    "smtp": {"host": "", "port": 465, "secure": true, "user": "", "pass": "", "from": ""},
+    "webhook": {"url": "", "token": ""}
+  }
+}

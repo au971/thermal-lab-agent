@@ -1,0 +1,6 @@
+# Optional instrument protocols. Install only when an instrument speaks one:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements-optional.txt
+# Without them Lab OS runs normally; an OPC UA / SiLA 2 profile or discovery
+# reports that the package is not installed.
+asyncua==2.1.0          # OPC UA adapter
+sila2==0.14.0           # SiLA 2 client and discovery (pulls grpcio, lxml, zeroconf)

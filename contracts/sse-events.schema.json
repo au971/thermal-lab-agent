@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lab-agent.local/contracts/sse-events.schema.json",
+  "title": "Lab agent SSE payload",
+  "description": "Payload of one event in POST /api/agent/chat. The SSE frame carries the event name; this schema describes the JSON data object for each event.",
+  "type": "object",
+  "required": ["event"],
+  "properties": {
+    "event": {
+      "enum": [
+        "model", "thinking_start", "thinking_delta", "thinking_end",
+        "text_delta", "tool_start", "tool_end", "compaction_start",
+        "compaction_end", "context_usage", "experiment_run",
+        "ui_request", "ui_resolved", "error", "done"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event": { "const": "model" } }, "required": ["event"] },
+      "then": { "required": ["model"], "properties": { "model": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "event": { "const": "thinking_delta" } }, "required": ["event"] },
+      "then": { "required": ["delta"], "properties": { "delta": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "event": { "const": "text_delta" } }, "required": ["event"] },
+      "then": { "required": ["delta"], "properties": { "delta": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "event": { "const": "tool_start" } }, "required": ["event"] },
+      "then": {
+        "required": ["id", "toolName"],
+        "properties": {
+          "id": { "type": "string" },
+          "toolName": { "type": "string" },
+          "command": { "type": "string" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "tool_end" } }, "required": ["event"] },
+      "then": {
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["ok", "success", "error", "approved", "modified", "cancelled"] },
+          "durationMs": { "type": ["number", "null"] },
+          "duration": { "type": ["string", "null"] },
+          "imageUrl": { "type": ["string", "null"] },
+          "result": { "type": ["string", "null"] },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "compaction_start" } }, "required": ["event"] },
+      "then": {
+        "required": ["reason"],
+        "properties": { "reason": { "enum": ["manual", "threshold", "overflow"] } }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "compaction_end" } }, "required": ["event"] },
+      "then": {
+        "required": ["reason", "aborted"],
+        "properties": {
+          "reason": { "enum": ["manual", "threshold", "overflow"] },
+          "aborted": { "type": "boolean" },
+          "errorMessage": { "type": ["string", "null"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "context_usage" } }, "required": ["event"] },
+      "then": {
+        "properties": {
+          "tokens": { "type": ["number", "null"] },
+          "contextWindow": { "type": "number" },
+          "percent": { "type": ["number", "null"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "experiment_run" } }, "required": ["event"] },
+      "then": { "required": ["run_id"], "properties": { "run_id": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "event": { "const": "ui_request" } }, "required": ["event"] },
+      "then": {
+        "required": ["id", "method"],
+        "properties": {
+          "id": { "type": "string" },
+          "method": { "enum": ["confirm", "select", "input", "notify"] },
+          "title": { "type": "string" },
+          "message": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "ui_resolved" } }, "required": ["event"] },
+      "then": {
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "channel": { "type": "string" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "event": { "const": "error" } }, "required": ["event"] },
+      "then": { "required": ["error"], "properties": { "error": { "type": "string" } } }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,39 @@
+{
+  "description": "The one definition of the web UI state the agent may set (tool_control_ui / lab_control_ui). Pi, MCP and the frontend uiRegistry all read this file; nothing else lists UI keys.",
+  "keys": [
+    {
+      "key": "isVideoCollapsed",
+      "type": "boolean",
+      "description": "Collapse (true) or expand (false) the video window."
+    },
+    {
+      "key": "activeTab",
+      "type": "string",
+      "values": ["power", "laser"],
+      "description": "Sidebar device tab."
+    },
+    {
+      "key": "currentPlanId",
+      "type": "string",
+      "description": "Select a plan by id in the plan dropdown."
+    },
+    {
+      "key": "powerForm.channel",
+      "type": "string",
+      "values": ["CH1", "CH2"],
+      "description": "DC channel shown in the power card."
+    },
+    {
+      "key": "laserForm.deviceId",
+      "type": "string",
+      "values": ["hlm3380", "jasper"],
+      "description": "Laser shown in the laser card."
+    },
+    {
+      "key": "selectedCamera",
+      "type": "array",
+      "items": ["cam1", "cam2", "cam3", "cam4", "cam5", "cam6"],
+      "description": "Cameras shown in the video grid (display only; starting a stream is tool_toggle_camera)."
+    }
+  ]
+}

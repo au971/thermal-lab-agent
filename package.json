@@ -1,0 +1,15 @@
+{
+  "name": "thermal-lab-agent",
+  "private": true,
+  "type": "module",
+  "description": "Repository-level tooling: OpenAPI contract check and shared-module tests.",
+  "scripts": {
+    "contracts:generate": "node tools/contracts/contracts.mjs --write",
+    "contracts:check": "node tools/contracts/contracts.mjs",
+    "test": "node --test shared/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

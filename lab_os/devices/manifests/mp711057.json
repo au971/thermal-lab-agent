@@ -1,0 +1,60 @@
+{
+  "driver_id": "builtin:mp711057",
+  "adapter": "mp711057",
+  "trust": "bundled",
+  "vendor": "Multicomp Pro",
+  "model": "MP711057",
+  "kind": "power_supply",
+  "display_name": "MP711057",
+  "transport": {
+    "type": "serial",
+    "baudrate": 115200,
+    "auto_detect": "ch340",
+    "vid": "1A86",
+    "pid": "7523"
+  },
+  "hotplug": true,
+  "force_off_on_connect": true,
+  "channels": [
+    {
+      "id": "CH1",
+      "label": "Main",
+      "max_voltage_v": 30.0,
+      "max_current_a": 10.0,
+      "max_power_w": 300.0,
+      "voltage_step_v": 0.01,
+      "current_step_a": 0.001,
+      "voltage_precision": 3,
+      "current_precision": 3,
+      "readback": [
+        "voltage",
+        "current",
+        "power"
+      ]
+    }
+  ],
+  "nameplate": {
+    "text": "30V/10A/300W",
+    "source": "builtin",
+    "max_voltage_v": 30.0,
+    "max_current_a": 10.0,
+    "max_power_w": 300.0
+  },
+  "capabilities": [
+    "set_output",
+    "read_state",
+    "set_protection"
+  ],
+  "control_eligible": true,
+  "commands": {
+    "identify": "*IDN?",
+    "read_voltage": "MEAS:VOLT?",
+    "read_current": "MEAS:CURR?",
+    "read_output_state": "OUTP?",
+    "set_voltage": "VOLT {value}",
+    "set_current": "CURR {value}",
+    "output_on": "OUTP ON",
+    "all_off": "OUTP OFF"
+  },
+  "validation": "bundled_prevalidated"
+}

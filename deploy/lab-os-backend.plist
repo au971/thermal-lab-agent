@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd service: backend (also serves the built web console) -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lab-os.backend</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/lab-os/lab_os/.venv/bin/uvicorn</string>
+    <string>main:app</string>
+    <string>--host</string>
+    <string>0.0.0.0</string>
+    <string>--port</string>
+    <string>8000</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/opt/lab-os/lab_os</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>LAB_OS_CORS_ORIGINS</key>
+    <string>*</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/opt/lab-os/logs/backend.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/lab-os/logs/backend.err.log</string>
+</dict>
+</plist>

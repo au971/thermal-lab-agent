@@ -1,0 +1,60 @@
+# generated files and data
+collected_data/
+lab_data.db
+lab_data*.db
+*.db-journal
+*.db-wal
+*.db-shm
+lab_os/thermal_profiles.json
+lab_os/thermal_run_history.json
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+dist-ssr/
+logs/
+*.log
+*.local
+
+# hardware probe outputs (keep the probe scripts)
+tools/hardware_probes/*/output/
+
+# machine-specific config
+lab_agent/.pi/model-config.json
+lab_agent/.pi/agent/
+lab_agent/.pi/models-store.json
+lab_agent/.pi/pi-models.json
+lab_os/auth-token.json
+lab_os/config.local.json
+
+# archives and temp files
+*.tar.gz
+*.zip
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# agent-generated files
+lab_os/agent_workspace/
+
+# local dev files
+.claude/
+CLAUDE.md
+
+# in-development features, kept out of the public repository for now
+lab_clients/
+lab_training/
+docs/MCP_LAB_OS.md
+
+# local instrument research data
+lab_os/instruments/data/
+lab_os/devices/data/

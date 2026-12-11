@@ -1,0 +1,16 @@
+# Linux systemd unit: independent power watchdog
+# Forces the supplies off if the backend stops answering.
+[Unit]
+Description=Lab OS power watchdog
+After=network.target
+
+[Service]
+Type=simple
+User=labos
+WorkingDirectory=/opt/lab-os/lab_os
+ExecStart=/opt/lab-os/lab_os/.venv/bin/python power_watchdog.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

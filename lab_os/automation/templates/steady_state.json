@@ -1,0 +1,19 @@
+{
+  "kind": "steady_state",
+  "name": "Steady-state heat loss",
+  "target_c": 40,
+  "max_power_w": 1.85,
+  "trip_power_w": 6,
+  "max_temp_c": 48,
+  "cam_id": "cam2",
+  "channel": "CH1",
+  "voltage_limit_v": 8,
+  "current_limit_a": 0.25,
+  "expected_resistance_ohm": [23, 32],
+  "baseline_sec": 60,
+  "ramp_sec": 150,
+  "hold_sec": 510,
+  "cool_sec": 90,
+  "sample_sec": 10,
+  "criterion": "steady_holds"
+}

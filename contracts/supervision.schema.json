@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lab-agent.local/contracts/supervision.schema.json",
+  "title": "Windowed temperature-run supervision",
+  "description": "Stable subset of GET /api/temp-control/supervision.",
+  "type": "object",
+  "required": ["running", "window_sec", "sample_count", "flags"],
+  "properties": {
+    "running": { "type": "boolean" },
+    "phase": { "type": ["string", "null"] },
+    "target_c": { "type": ["number", "null"] },
+    "elapsed_sec": { "type": ["number", "null"] },
+    "current_temp_c": { "type": ["number", "null"] },
+    "current_control_temp_c": { "type": ["number", "null"] },
+    "setpoint_c": { "type": ["number", "null"] },
+    "last_error_c": { "type": ["number", "null"] },
+    "window_sec": { "type": "number" },
+    "sample_count": { "type": "integer" },
+    "temp_rate_c_per_sec": { "type": ["number", "null"] },
+    "error_first_c": { "type": ["number", "null"] },
+    "error_last_c": { "type": ["number", "null"] },
+    "power_last_w": { "type": ["number", "null"] },
+    "power_peak_w": { "type": ["number", "null"] },
+    "power_cap_w": { "type": ["number", "null"] },
+    "power_cap_ratio": { "type": ["number", "null"] },
+    "mode": { "type": ["string", "null"] },
+    "valid_samples": { "type": ["integer", "null"] },
+    "eta_sec": { "type": ["number", "null"] },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "tracking_error_high": { "type": "boolean" },
+        "power_cap_saturated": { "type": "boolean" },
+        "temp_falling_while_heating": { "type": "boolean" },
+        "ocr_invalid": { "type": "boolean" },
+        "error_worsening": { "type": "boolean" },
+        "window_too_short": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "recommendation": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

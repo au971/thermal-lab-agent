@@ -1,0 +1,69 @@
+{
+  "driver_id": "builtin:spd3303c",
+  "adapter": "spd3303c",
+  "trust": "bundled",
+  "vendor": "Siglent",
+  "model": "SPD3303C",
+  "kind": "power_supply",
+  "display_name": "SPD3303C",
+  "transport": {
+    "type": "visa",
+    "resource_hint": "USB0::0xF4EC::0x1430::*::INSTR"
+  },
+  "hotplug": true,
+  "force_off_on_connect": false,
+  "channels": [
+    {
+      "id": "CH1",
+      "label": "CH1",
+      "max_voltage_v": 32.0,
+      "max_current_a": 3.2,
+      "max_power_w": null,
+      "voltage_step_v": 0.1,
+      "current_step_a": 0.01,
+      "voltage_precision": 2,
+      "current_precision": 2,
+      "readback": [
+        "voltage",
+        "current"
+      ]
+    },
+    {
+      "id": "CH2",
+      "label": "CH2",
+      "max_voltage_v": 32.0,
+      "max_current_a": 3.2,
+      "max_power_w": null,
+      "voltage_step_v": 0.1,
+      "current_step_a": 0.01,
+      "voltage_precision": 2,
+      "current_precision": 2,
+      "readback": [
+        "voltage",
+        "current"
+      ]
+    }
+  ],
+  "nameplate": {
+    "text": "32V/3.2A",
+    "source": "builtin",
+    "max_voltage_v": 32.0,
+    "max_current_a": 3.2,
+    "max_power_w": null
+  },
+  "capabilities": [
+    "set_output",
+    "read_state",
+    "set_protection"
+  ],
+  "control_eligible": true,
+  "commands": {
+    "set_voltage": "VOLT {channel} {value}",
+    "set_current": "CURR {channel} {value}",
+    "output_on": "OUTP {channel} ON",
+    "output_off": "OUTP {channel} OFF",
+    "read_voltage": "MEAS:VOLT? {channel}",
+    "read_current": "MEAS:CURR? {channel}"
+  },
+  "validation": "bundled_prevalidated"
+}

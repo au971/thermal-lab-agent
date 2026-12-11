@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd service: agent. deploy-macos.sh replaces the node path with the one on PATH. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lab-os.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/node</string>
+    <string>/opt/lab-os/lab_agent/server.js</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/opt/lab-os/lab_agent</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>LAB_OS_HOST</key>
+    <string>0.0.0.0</string>
+    <key>LAB_OS_CORS_ORIGINS</key>
+    <string>*</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/opt/lab-os/logs/agent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/lab-os/logs/agent.err.log</string>
+</dict>
+</plist>

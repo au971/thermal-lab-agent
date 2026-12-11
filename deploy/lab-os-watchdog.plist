@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd service: independent power watchdog -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lab-os.watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/lab-os/lab_os/.venv/bin/python</string>
+    <string>power_watchdog.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/opt/lab-os/lab_os</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/opt/lab-os/logs/watchdog.log</string>
+  <key>StandardErrorPath</key>
+  <string>/opt/lab-os/logs/watchdog.err.log</string>
+</dict>
+</plist>
