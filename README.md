@@ -54,7 +54,7 @@ flowchart LR
     Agent --> LLM
     Backend --> VLM
     Backend --> HW
-    Watchdog -. outputs off if the backend stops .-> HW
+    Watchdog -. lasers and outputs off if the backend stops .-> HW
 ```
 
 | Process | Stack | Entry point | Default URL |
@@ -73,8 +73,11 @@ In a deployment the backend also serves the built console on port 8000.
 | Multicomp Pro MP711057 DC supply | USB-serial (CH340) | CH340 |
 | Siglent SPD3303C DC supply | USB VISA | NI-VISA runtime |
 | 808 nm laser module (on/off) | USB-serial (CP2102) | Silicon Labs CP210x |
-| Fluence Jasper X0 laser (status, shutter, power setpoint) | RS-232 (PL2303) | PL2303 |
+| Fluence Jasper X0 laser (status, shutter, power setpoint; experimental) | RS-232 (PL2303) | PL2303 |
 | UVC cameras, up to six | USB | none |
+
+The Jasper X0 driver is experimental and has not been tested on hardware
+yet. Emission is switched on in the Fluence GUI, not by this software.
 
 Other serial, VISA, TCP, OPC UA or SiLA 2 instruments can be added as
 instrument profiles. The backend starts without any hardware attached.
@@ -145,8 +148,9 @@ apply to anything that drives the hardware:
   switch off every output and close the laser shutter.
 - A run stops when the supply is lost, the readings freeze, go flat or jump,
   the sensor saturates, or the temperature overshoots for too long.
-- The power watchdog switches the supplies off if the backend stops
-  answering.
+- If the backend stops answering, the power watchdog closes the Jasper
+  shutter, switches the 808 nm laser off and keeps it off, and switches the
+  DC supplies off.
 - The agent can write only inside `lab_os/agent_workspace/`, cannot read
   credential files and cannot restart the services. This guards against
   mistakes; it is not a sandbox.

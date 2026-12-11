@@ -272,8 +272,12 @@ Node ≥ 22.19.
   output and laser, close the Jasper shutter, end every lease, and send a
   `safety_trip` event.
 - **Power watchdog** (`power_watchdog.py`, a separate process):
-  - If the backend is unreachable for about 6 s, it forces the supplies off
-    directly (MP over CH340 serial, SPD over VISA).
+  - If the backend is unreachable for about 6 s, it makes the hardware safe
+    directly, lasers first: it closes the Jasper shutter (only after the port
+    answers `*IDN?` as a Jasper), asserts the 808 serial break and keeps that
+    port open until the backend answers again (the module reads an idle line
+    as "on"), then forces the supplies off (MP over CH340 serial, SPD over
+    VISA).
   - While the backend is alive, it force-releases overdue leases.
 
 ### Agent events, notes, takeover, activity
